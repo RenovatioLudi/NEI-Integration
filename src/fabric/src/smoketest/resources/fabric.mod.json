@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "neiintegration_smoketest",
+  "version": "0",
+  "name": "NEI Integration smoke test driver (dev only)",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["gtnhqol.neiintegration.smoketest.NeiIntegrationSmokeFabric"],
+    "jei_mod_plugin": ["gtnhqol.neiintegration.smoketest.SmokeJei"]
+  },
+  "depends": {
+    "neiintegration": "*",
+    "fabric-api": "*"
+  }
+}

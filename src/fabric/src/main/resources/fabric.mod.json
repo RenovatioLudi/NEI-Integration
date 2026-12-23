@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${mod_version}",
+  "name": "${mod_name}",
+  "description": "Port of GT New Horizons' NEI Integration: extra item tooltip lines, the Fluid Registry and Ore Dictionary recipe pages, and data dumps. Works with NEI Rewrite or JEI. Not affiliated with the GTNH team.",
+  "authors": ["${mod_authors}"],
+  "license": "${mod_license}",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["gtnhqol.neiintegration.fabric.FabricClient"],
+    "jei_mod_plugin": ["gtnhqol.neiintegration.jei.NEIIntegrationJeiPlugin"],
+    "modmenu": ["gtnhqol.neiintegration.fabric.ModMenuEntry"]
+  },
+  "depends": {
+    "fabricloader": ">=${fabric_loader_version}",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=${java_version}",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "notenoughitems": "*",
+    "jei": "*",
+    "modmenu": "*"
+  }
+}

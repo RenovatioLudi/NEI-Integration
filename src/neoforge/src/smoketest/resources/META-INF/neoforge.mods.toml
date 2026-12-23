@@ -1,0 +1,16 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="LGPL-3.0-or-later"
+
+[[mods]]
+modId="neiintegration_smoketest"
+version="0"
+displayName="NEI Integration smoke test driver (dev only)"
+description="Drives the client from neiintegration-smoketest/script.txt for NEI Integration's tests. Not for normal play."
+
+[[dependencies.neiintegration_smoketest]]
+modId="neiintegration"
+type="required"
+versionRange="[0,)"
+ordering="AFTER"
+side="CLIENT"
