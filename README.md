@@ -14,7 +14,8 @@ affiliated with the GTNH team.
 - Ten data dumps that write CSV files to `dumps/`.
 
 The tooltip lines and the two pages are off until you turn them on. The pages need NEI Rewrite or JEI. Everything else
-works without them.
+works without them. Use NEI Rewrite 1.5.0 or newer: older ones miss parts of the pages, such as clicking an arrow to see
+every recipe.
 
 ## Settings
 
@@ -25,8 +26,8 @@ Each tooltip line also has a Shift option and an Advanced option. With Shift on,
 held. With Advanced on, it shows only in advanced tooltips (F3+H). Pages appear or disappear as soon as you press Done. The "Minecraft / Forge" switch turns both pages and all dumps off and needs a restart. It does not touch the
 tooltip lines.
 
-To write a dump, open the settings screen and pick Data Dumps, or run `/neiintegration dump <name>`, for example
-`/neiintegration dump fluid`. The names are `loadedmod`, `chestloot`, `dimension`, `entity`, `tileentity`, `oredict`,
+To write a dump, open the settings screen in a world and pick Data Dumps, or run `/neiintegration dump <name>`, for
+example `/neiintegration dump fluid`. The names are `loadedmod`, `chestloot`, `dimension`, `entity`, `tileentity`, `oredict`,
 `fluid`, `fluidcontainer`, `recipehandler` and `inventory`.
 
 ## Differences from GTNH
@@ -37,11 +38,7 @@ To write a dump, open the settings screen and pick Data Dumps, or run `/neiinteg
 - A fluid with no block item, like water or lava, shows the fluid itself in the block slot.
 - Fabric has no fluid density, and NeoForge 26.4 has no fluid types, so some values show `-`.
 - The settings screen is built from vanilla widgets. It keeps the categories, names, hover text and buttons of GTNH's.
-- The dumps are on the settings screen instead of NEI's options until NEI Rewrite can list them.
-- With NEI Rewrite, the two pages differ in four ways: the arrows have no hover text; the recipe key (R) over an arrow
-  does nothing; the fluid tank prints the amount (`1B`) and its tooltip also gets NEI's own lines (the amount and key
-  hints); and after looking up one container, the two container slots still cycle through all of them. Clicking an arrow
-  works. With JEI these work like GTNH.
+- The dumps are on the settings screen instead of NEI's options.
 - The dimension dump shows the dimension type and chunk generator class, with `-` for the class in multiplayer.
 - Chest loot comes from loot tables on the integrated server. In multiplayer the dump says the server holds them.
 - Entity IDs are the game's registry numbers, and `(global)` means `minecraft:`.

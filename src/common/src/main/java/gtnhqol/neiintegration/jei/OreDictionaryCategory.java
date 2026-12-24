@@ -95,7 +95,16 @@ public final class OreDictionaryCategory implements IRecipeCategory<OrePage> {
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, OrePage page, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 44, 22).addItemStack(page.item());
+        // RecipeHandlerOreDictionary put the looked-up stack, damage and data with it, in the input slot
+        ItemStack looked = focuses.getItemStackFocuses(RecipeIngredientRole.INPUT)
+                .map(focus -> focus.getTypedValue().getIngredient())
+                .filter(stack -> stack.getItem() == page.item().getItem())
+                .findFirst().orElse(page.item());
+        builder.addSlot(RecipeIngredientRole.INPUT, 44, 22).addItemStack(looked.copyWithCount(1));
+        // Out of sight, so that any kind of the item finds the page: GTNH matched the item and not its data.
+        if (!page.kinds().isEmpty()) {
+            builder.addSlot(RecipeIngredientRole.INPUT, JeiPage.UNSEEN, JeiPage.UNSEEN).addItemStacks(page.kinds());
+        }
         // Only uses (U) find these pages, so the list takes no part in lookups.
         builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 105, 22).addItemStacks(page.all());
     }

@@ -52,6 +52,7 @@
   "neiintegration.recipes": "Recipes",
   "neiintegration.dumps": "Data Dumps",
   "neiintegration.dump.button": "Dump",
+  "neiintegration.dump.noworld": "Load a world to make dumps",
   "neiintegration.dump.done": "%s IDs dumped to %s",
   "neiintegration.dump.server": "Chest loot tables are on the server, so there is nothing to dump here.",
   "neiintegration.config.undo": "Undo Changes",

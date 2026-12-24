@@ -18,6 +18,11 @@ final class JeiPage {
 
     static final int WIDTH = 160;
     static final int HEIGHT = 65;
+    /**
+     * Where the slots nobody sees go: what only a lookup needs. JEI has invisible ingredients for this, but NEI Rewrite
+     * looks a page up by its slots alone, so U on a filled container would not find the page.
+     */
+    static final int UNSEEN = -10000;
 
     static IJeiRuntime runtime;
 

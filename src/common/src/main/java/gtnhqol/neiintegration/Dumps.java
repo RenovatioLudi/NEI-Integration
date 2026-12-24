@@ -20,6 +20,9 @@ import net.minecraft.world.entity.EquipmentSlot;
 //#if >=26.1.2
 import net.minecraft.world.entity.EntitySpawnReason;
 //#endif
+//#if >=26.2
+import net.minecraft.world.entity.EntitySpawnRequest;
+//#endif
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -50,6 +53,11 @@ public final class Dumps {
     /** Writes one dump; an error is logged and nothing is said in chat, as NEI does. */
     public static void run(String id) {
         Minecraft mc = Minecraft.getInstance();
+        // on a server of its own the loot tables are out of reach: nothing is written, so an earlier file stays
+        if (id.equals("chestloot") && mc.level != null && mc.getSingleplayerServer() == null) {
+            if (mc.player != null) mc.player.sendSystemMessage(Component.translatable("neiintegration.dump.server"));
+            return;
+        }
         try {
             Path file = mc.gameDirectory.toPath().resolve("dumps").resolve(id + ".csv");
             write(file, header(id), rows(id));
@@ -161,8 +169,11 @@ public final class Dumps {
         try {
             //#if <=1.21.1
             Entity entity = type.create(level);
-            //#else
+            //#elif 26.1.2
             Entity entity = type.create(level, EntitySpawnReason.COMMAND);
+            //#else
+            // the checks would make nothing of a monster in Peaceful
+            Entity entity = type.create(level, new EntitySpawnRequest(EntitySpawnReason.COMMAND, true));
             //#endif
             return entity == null ? "-" : entity.getClass().getName();
         } catch (Exception | LinkageError e) {

@@ -131,9 +131,12 @@ public final class NEIIntegrationJeiPlugin implements IModPlugin {
     private List<OrePage> orePages() {
         oreTags = Items.allTags();
         ore = new ArrayList<>();
+        Map<Item, List<ItemStack>> kinds = Items.kinds();
         for (Map.Entry<String, List<Item>> tag : oreTags.entrySet()) {
             List<ItemStack> all = tag.getValue().stream().map(ItemStack::new).toList();
-            for (ItemStack stack : all) ore.add(new OrePage(tag.getKey(), stack, all));
+            for (ItemStack stack : all) {
+                ore.add(new OrePage(tag.getKey(), stack, all, kinds.getOrDefault(stack.getItem(), List.of())));
+            }
         }
         return ore;
     }

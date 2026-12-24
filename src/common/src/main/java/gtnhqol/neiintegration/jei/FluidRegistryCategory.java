@@ -20,6 +20,12 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.ItemStack;
+//#if 1.20.1
+import net.minecraft.world.item.alchemy.PotionUtils;
+//#else
+import java.util.Objects;
+import net.minecraft.core.component.DataComponents;
+//#endif
 //#if >=26.1.2
 import mezz.jei.api.recipe.types.IRecipeType;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -40,11 +46,8 @@ public final class FluidRegistryCategory implements IRecipeCategory<FluidPage> {
     /** RecipeHandlerFluidRegistry: the transfer rectangle. */
     private static final ScreenRectangle RECIPES = new ScreenRectangle(91, 42, 17, 17);
 
-    /**
-     * Where the slots nobody sees go: what only a lookup needs. JEI has invisible ingredients for this, but NEI Rewrite
-     * looks a page up by its slots alone, so U on a filled container would not find the page.
-     */
-    private static final int UNSEEN = -10000;
+    /** NEI Rewrite draws no amount on a fluid slot whose name ends like this, as GTNH's tank had none. */
+    private static final String NO_AMOUNT = "nei:no_amount";
 
     private final IDrawable background;
     private final IDrawable icon;
@@ -119,11 +122,16 @@ public final class FluidRegistryCategory implements IRecipeCategory<FluidPage> {
         return focuses.getItemStackFocuses(role).map(f -> f.getTypedValue().getIngredient()).toList();
     }
 
+    /**
+     * GTNH matched containers by item and damage and ignored NBT (NEIServerUtils.areStacksSameTypeCrafting), so a renamed
+     * bucket finds its own pair. A potion's contents were its damage value, so they still count.
+     */
     private static boolean sameItem(ItemStack a, ItemStack b) {
         //#if 1.20.1
-        return ItemStack.isSameItemSameTags(a, b);
+        return a.getItem() == b.getItem() && PotionUtils.getPotion(a) == PotionUtils.getPotion(b);
         //#else
-        return ItemStack.isSameItemSameComponents(a, b);
+        return a.getItem() == b.getItem()
+                && Objects.equals(a.get(DataComponents.POTION_CONTENTS), b.get(DataComponents.POTION_CONTENTS));
         //#endif
     }
 
@@ -131,6 +139,7 @@ public final class FluidRegistryCategory implements IRecipeCategory<FluidPage> {
     public void setRecipe(IRecipeLayoutBuilder builder, FluidPage page, IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.OUTPUT, 32, 5)
                 .setFluidRenderer(bucket, false, 96, 32)
+                .setSlotName("tank/" + NO_AMOUNT)
                 .addFluidStack(page.fluid(), bucket)
                 .addRichTooltipCallback((view, tooltip) -> tankTooltip(page, tooltip));
 
@@ -138,9 +147,10 @@ public final class FluidRegistryCategory implements IRecipeCategory<FluidPage> {
             IRecipeSlotBuilder block = builder.addSlot(RecipeIngredientRole.INPUT, 32, 43);
             if (page.block().isEmpty()) {
                 block.addFluidStack(page.fluid(), bucket);
+                block.setSlotName("block/" + NO_AMOUNT);
             } else {
                 block.addItemStack(page.block());
-                builder.addSlot(RecipeIngredientRole.OUTPUT, UNSEEN, UNSEEN).addItemStack(page.block());
+                builder.addSlot(RecipeIngredientRole.OUTPUT, JeiPage.UNSEEN, JeiPage.UNSEEN).addItemStack(page.block());
             }
         }
 
@@ -156,7 +166,7 @@ public final class FluidRegistryCategory implements IRecipeCategory<FluidPage> {
         // For U only, and only what no slot on the page takes in already: NEI's crafting tree counts every slot.
         boolean fluidBelow = page.hasBlock() && page.block().isEmpty();
         if (!fluidBelow || !filled.isEmpty()) {
-            IRecipeSlotBuilder unseen = builder.addSlot(RecipeIngredientRole.INPUT, UNSEEN, UNSEEN).addItemStacks(filled);
+            IRecipeSlotBuilder unseen = builder.addSlot(RecipeIngredientRole.INPUT, JeiPage.UNSEEN, JeiPage.UNSEEN).addItemStacks(filled);
             if (!fluidBelow) unseen.addFluidStack(page.fluid(), bucket);
         }
     }

@@ -177,7 +177,12 @@ final class NeoForgePlatform implements Platform {
             boolean loaderMod = mod.getModId().equals("minecraft") || mod.getModId().equals("neoforge");
             out.add(new String[] {mod.getModId(), mod.getDisplayName(), mod.getVersion().toString(),
                     Boolean.toString(loaderMod), Platform.disableable(loaderMod, required.contains(mod.getModId())),
-                    mod.getDependencies().stream().map(d -> d.getModId()).toList().toString()});
+                    // what it loads after, as FML 1.7.10 listed: not what it loads before, or cannot run with
+                    mod.getDependencies().stream()
+                            .filter(d -> d.getType() == IModInfo.DependencyType.REQUIRED
+                                    || d.getType() == IModInfo.DependencyType.OPTIONAL)
+                            .filter(d -> d.getOrdering() != IModInfo.Ordering.BEFORE)
+                            .map(d -> d.getModId()).toList().toString()});
         });
         return out;
     }

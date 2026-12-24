@@ -1,6 +1,8 @@
 package gtnhqol.neiintegration;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -96,6 +98,24 @@ public final class Items {
         PotionContents contents = stack.get(DataComponents.POTION_CONTENTS);
         return contents != null && contents.is(Potions.WATER);
         //#endif
+    }
+
+    /** The items that come in more than one kind (by their data), each with every kind a viewer could show. */
+    public static Map<Item, List<ItemStack>> kinds() {
+        Map<Item, Map<Object, ItemStack>> seen = new HashMap<>();
+        for (ItemStack stack : everyStack()) {
+            //#if 1.20.1
+            Object data = stack.getTag();
+            //#else
+            Object data = stack.getComponentsPatch();
+            //#endif
+            seen.computeIfAbsent(stack.getItem(), item -> new LinkedHashMap<>()).putIfAbsent(data, stack);
+        }
+        Map<Item, List<ItemStack>> out = new HashMap<>();
+        seen.forEach((item, stacks) -> {
+            if (stacks.size() > 1) out.put(item, List.copyOf(stacks.values()));
+        });
+        return out;
     }
 
     /**
