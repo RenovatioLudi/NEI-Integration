@@ -14,7 +14,6 @@ import java.util.Set;
 import java.util.TreeMap;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
@@ -38,10 +37,7 @@ final class ChestLoot {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return out;
         var server = mc.getSingleplayerServer();
-        if (server == null) {
-            if (mc.player != null) mc.player.sendSystemMessage(Component.translatable("neiintegration.dump.server"));
-            return out;
-        }
+        if (server == null) return out;
         Map<String, JsonObject> tables = new HashMap<>();
         server.getResourceManager().listResources(FOLDER, path -> path.getPath().endsWith(".json"))
                 .forEach((location, resource) -> {

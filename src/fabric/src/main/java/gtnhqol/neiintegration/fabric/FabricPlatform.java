@@ -132,7 +132,8 @@ final class FabricPlatform implements Platform {
             boolean loaderMod = meta.getType().equals("builtin") || meta.getId().equals("fabricloader");
             out.add(new String[] {meta.getId(), meta.getName(), meta.getVersion().getFriendlyString(),
                     Boolean.toString(loaderMod), Platform.disableable(loaderMod, required.contains(meta.getId())),
-                    meta.getDependencies().stream().map(d -> d.getModId()).distinct().toList().toString()});
+                    meta.getDependencies().stream().filter(d -> d.getKind().isPositive()) // not breaks or conflicts
+                            .map(d -> d.getModId()).distinct().toList().toString()});
         });
         return out;
     }
