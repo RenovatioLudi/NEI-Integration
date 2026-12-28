@@ -1,5 +1,7 @@
 # NEI Integration
 
+[![CurseForge downloads](https://cf.way2muchnoise.eu/1896136.svg)](https://www.curseforge.com/minecraft/mc-mods/nei-integration-modern)
+
 A client-side quality of life mod ported from GT New Horizons for Minecraft 1.20.1 (Forge, Fabric) and 1.21.1, 26.1.2,
 26.2, 26.3 and 26.4 (NeoForge, Fabric). It is a port of GTNH's
 [NEI-Integration](https://github.com/GTNewHorizons/NEI-Integration) at tag 1.5.3, the version GTNH 2.9.0 ships. Not
