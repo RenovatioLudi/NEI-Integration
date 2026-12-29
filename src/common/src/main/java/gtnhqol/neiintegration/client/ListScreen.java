@@ -64,6 +64,18 @@ abstract class ListScreen extends Screen {
         return addRenderableWidget(Button.builder(text, press::accept).bounds(x, y, w, 20).build());
     }
 
+    /** The two small buttons Forge's GuiConfig puts after each row: undo the change, and reset to the default. */
+    void undoAndReset(int x, int y, boolean changed, boolean notDefault, Runnable undo, Runnable reset) {
+        button(Component.literal("\u21B6"), x, y, 20, b -> {
+            undo.run();
+            rebuildWidgets();
+        }).active = changed;
+        button(Component.literal("\u2604"), x + 21, y, 20, b -> {
+            reset.run();
+            rebuildWidgets();
+        }).active = notDefault;
+    }
+
     private boolean scroll(double amount) {
         return scrollTo(first - (int) Math.signum(amount));
     }

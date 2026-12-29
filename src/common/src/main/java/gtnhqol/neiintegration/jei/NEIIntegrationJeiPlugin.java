@@ -5,6 +5,7 @@ import gtnhqol.neiintegration.Dumps;
 import gtnhqol.neiintegration.FluidContainers;
 import gtnhqol.neiintegration.Items;
 import gtnhqol.neiintegration.NEIIntegration;
+import gtnhqol.neiintegration.NeiDumps;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -158,6 +159,7 @@ public final class NEIIntegrationJeiPlugin implements IModPlugin {
         retag(jei.getRecipeManager());
         Dumps.recipeHandlers = () -> jei.getRecipeManager().createRecipeCategoryLookup().includeHidden().get()
                 .map(category -> category.getClass().getName()).toList();
+        NeiDumps.add();
     }
 
     @Override

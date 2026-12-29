@@ -58,5 +58,16 @@
   "neiintegration.config.undo": "Undo Changes",
   "neiintegration.config.reset": "Reset to Default",
   "neiintegration.config.restart": "Needs a game restart.",
-  "neiintegration.command.usage": "/neiintegration [dump <name>]"
+  "neiintegration.command.usage": "/neiintegration [dump <name>]",
+  "loadedmod": "Loaded Mods",
+  "chestloot": "Chest Loot",
+  "dimension": "Dimensions",
+  "entity": "Entities",
+  "tileentity": "Tile Entities",
+  "oredict": "Ore Dictionary",
+  "fluid": "Fluids",
+  "fluidcontainer": "Fluid Containers",
+  "recipehandler": "Recipe Handlers",
+  "inventory": "Player Inventory",
+  "neiintegration.config.restartMessage": "At least one change requires Minecraft to be restarted in order to take effect."
 }

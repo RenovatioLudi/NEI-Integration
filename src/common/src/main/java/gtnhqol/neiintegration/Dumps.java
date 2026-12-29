@@ -50,11 +50,16 @@ public final class Dumps {
     private Dumps() {
     }
 
+    /** On a server of its own the loot tables are out of reach: nothing is written, so an earlier file stays. */
+    static boolean lootOutOfReach(String id) {
+        Minecraft mc = Minecraft.getInstance();
+        return id.equals("chestloot") && mc.level != null && mc.getSingleplayerServer() == null;
+    }
+
     /** Writes one dump; an error is logged and nothing is said in chat, as NEI does. */
     public static void run(String id) {
         Minecraft mc = Minecraft.getInstance();
-        // on a server of its own the loot tables are out of reach: nothing is written, so an earlier file stays
-        if (id.equals("chestloot") && mc.level != null && mc.getSingleplayerServer() == null) {
+        if (lootOutOfReach(id)) {
             if (mc.player != null) mc.player.sendSystemMessage(Component.translatable("neiintegration.dump.server"));
             return;
         }

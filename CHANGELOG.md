@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.2
+
+- With NEI Rewrite 1.5.0 or newer, the ten data dumps are also under NEI's options, in Tools > Data Dumps, as in GTNH.
+- A fluid's entry in NEI no longer shows NEI's own stand-in item (`notenoughitems:fluid/...`) in the tooltip lines.
+  It names the fluid and its block.
+- The settings screen has the undo and reset buttons beside each row, as in GTNH.
+- Turning "Minecraft / Forge" on or off now says that the game needs a restart.
+
 ## 0.1.1
 
 - Updated for NEI Rewrite 1.5.0. If you use NEI Rewrite, you need 1.5.0 for clicking or pressing R on an arrow, the

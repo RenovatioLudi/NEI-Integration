@@ -48,5 +48,15 @@
   "neiintegration.dump.inventorys": "Inventář hráče",
   "neiintegration.dumps": "Výpisy dat",
   "neiintegration.dump.button": "Výpis",
-  "neiintegration.dump.done": "%s IDčka vypsány do %s"
+  "neiintegration.dump.done": "%s IDčka vypsány do %s",
+  "loadedmod": "Načtené módy",
+  "chestloot": "Obsah truhel",
+  "dimension": "Dimenze",
+  "entity": "Entity",
+  "tileentity": "Data entit",
+  "oredict": "Slovník rud",
+  "fluid": "Tekutiny",
+  "fluidcontainer": "Tekutinové kontejnery",
+  "recipehandler": "Správce receptů",
+  "inventory": "Inventář hráče"
 }

@@ -23,7 +23,9 @@ final class CategoryScreen extends ListScreen {
         this.category = category;
         this.options = Config.section(category);
         this.root = root;
-        undo();
+        for (Config.Option option : options) {
+            values.put(name(option), root.getOrDefault(name(option), Config.get(category, option.key())));
+        }
     }
 
     private String name(Config.Option option) {
@@ -31,9 +33,7 @@ final class CategoryScreen extends ListScreen {
     }
 
     private void undo() {
-        for (Config.Option option : options) {
-            values.put(name(option), root.getOrDefault(name(option), Config.get(category, option.key())));
-        }
+        for (Config.Option option : options) values.put(name(option), Config.get(category, option.key()));
     }
 
     private static MutableComponent shown(boolean value) {
@@ -55,12 +55,14 @@ final class CategoryScreen extends ListScreen {
             help.append(" ").append(Component.translatable("neiintegration.config.restart"));
         }
         label(text, width / 2 - 155, y + 6).setTooltip(Tooltip.create(help));
-        Button toggle = button(shown(values.get(name(option))), width / 2 + 55, y, 100, b -> {
-            boolean next = !values.get(name(option));
-            values.put(name(option), next);
-            b.setMessage(shown(next));
+        Button toggle = button(shown(values.get(name(option))), width / 2 + 11, y, 100, b -> {
+            values.put(name(option), !values.get(name(option)));
+            rebuildWidgets();
         });
         toggle.setTooltip(Tooltip.create(help));
+        boolean saved = Config.get(category, option.key());
+        undoAndReset(width / 2 + 113, y, values.get(name(option)) != saved, values.get(name(option)) != option.def(),
+                () -> values.put(name(option), saved), () -> values.put(name(option), option.def()));
     }
 
     @Override

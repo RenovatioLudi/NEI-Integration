@@ -40,7 +40,8 @@ example `/neiintegration dump fluid`. The names are `loadedmod`, `chestloot`, `d
 - A fluid with no block item, like water or lava, shows the fluid itself in the block slot.
 - Fabric has no fluid density, and NeoForge 26.4 has no fluid types, so some values show `-`.
 - The settings screen is built from vanilla widgets. It keeps the categories, names, hover text and buttons of GTNH's.
-- The dumps are on the settings screen instead of NEI's options.
+- With NEI Rewrite 1.5.0 or newer the dumps are under NEI's options, in Tools > Data Dumps, and also on the settings
+  screen. With JEI alone they are on the settings screen.
 - The dimension dump shows the dimension type and chunk generator class, with `-` for the class in multiplayer.
 - Chest loot comes from loot tables on the integrated server. In multiplayer the dump says the server holds them.
 - Entity IDs are the game's registry numbers, and `(global)` means `minecraft:`.

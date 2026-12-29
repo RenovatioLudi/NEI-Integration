@@ -45,5 +45,15 @@
   "neiintegration.dump.recipehandler": "Controlador de Recetas",
   "neiintegration.dump.recipehandlers": "Controlador de Recetas",
   "neiintegration.dump.inventory": "Inventario del jugador",
-  "neiintegration.dump.inventorys": "Inventario del jugador"
+  "neiintegration.dump.inventorys": "Inventario del jugador",
+  "loadedmod": "Cargando Mods",
+  "chestloot": "Contenido del cofre",
+  "dimension": "Dimensiones",
+  "entity": "Entidades",
+  "tileentity": "Tile Entidades",
+  "oredict": "Diccionario de Minerales",
+  "fluid": "Fluidos",
+  "fluidcontainer": "Recipientes de fluido",
+  "recipehandler": "Controlador de Recetas",
+  "inventory": "Inventario del jugador"
 }

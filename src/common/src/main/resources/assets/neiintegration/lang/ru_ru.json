@@ -49,5 +49,15 @@
   "neiintegration.recipes": "Рецепты",
   "neiintegration.dumps": "Выгрузка данных",
   "neiintegration.dump.button": "Выгрузить",
-  "neiintegration.dump.done": "%s ID сохранены в %s"
+  "neiintegration.dump.done": "%s ID сохранены в %s",
+  "loadedmod": "Загруженные моды",
+  "chestloot": "Сундук с предметами",
+  "dimension": "Измерения",
+  "entity": "Сущности",
+  "tileentity": "Блоки",
+  "oredict": "Словарь руд",
+  "fluid": "Жидкости",
+  "fluidcontainer": "Жидкостные контейнеры",
+  "recipehandler": "Обработчики рецептов",
+  "inventory": "Инвентарь игрока"
 }

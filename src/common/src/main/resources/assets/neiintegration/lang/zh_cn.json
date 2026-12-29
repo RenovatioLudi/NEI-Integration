@@ -52,5 +52,15 @@
   "neiintegration.recipes": "合成表",
   "neiintegration.dumps": "数据存储",
   "neiintegration.dump.button": "存储",
-  "neiintegration.dump.done": "%s ID已保存到.minecraft/%s"
+  "neiintegration.dump.done": "%s ID已保存到.minecraft/%s",
+  "loadedmod": "已加载模组",
+  "chestloot": "箱子战利品",
+  "dimension": "维度",
+  "entity": "实体",
+  "tileentity": "方块实体",
+  "oredict": "矿物词典",
+  "fluid": "流体",
+  "fluidcontainer": "流体容器",
+  "recipehandler": "合成表操作器",
+  "inventory": "玩家物品栏"
 }
