@@ -2,8 +2,8 @@
 
 [![CurseForge downloads](https://cf.way2muchnoise.eu/1896136.svg)](https://www.curseforge.com/minecraft/mc-mods/nei-integration-modern)
 
-A client-side quality of life mod ported from GT New Horizons for Minecraft 1.20.1 (Forge, Fabric) and 1.21.1, 26.1.2,
-26.2, 26.3 and 26.4 (NeoForge, Fabric). It is a port of GTNH's
+A client-side quality of life mod for Minecraft 1.20.1 (Forge, Fabric) and 1.21.1, 26.1.2,
+26.2, 26.3 and 26.4 (NeoForge, Fabric). It is a port of
 [NEI-Integration](https://github.com/GTNewHorizons/NEI-Integration) at tag 1.5.3, the version GTNH 2.9.0 ships. Not
 affiliated with the GTNH team.
 
@@ -22,7 +22,7 @@ every recipe.
 ## Settings
 
 On NeoForge and Forge, open the mod list, pick NEI Integration and press Config. On Fabric, type `/neiintegration`, or use
-Mod Menu if you have it installed. The settings are saved in `config/neiintegration.cfg`, in the same format GTNH writes.
+Mod Menu if you have it installed. The settings are saved in `config/neiintegration.cfg`, in the same format the original writes.
 
 Each tooltip line also has a Shift option and an Advanced option. With Shift on, the line shows only while a Shift key is
 held. With Advanced on, it shows only in advanced tooltips (F3+H). Pages appear or disappear as soon as you press Done. The "Minecraft / Forge" switch turns both pages and all dumps off and needs a restart. It does not touch the
@@ -32,14 +32,14 @@ To write a dump, open the settings screen in a world and pick Data Dumps, or run
 example `/neiintegration dump fluid`. The names are `loadedmod`, `chestloot`, `dimension`, `entity`, `tileentity`, `oredict`,
 `fluid`, `fluidcontainer`, `recipehandler` and `inventory`.
 
-## Differences from GTNH
+## Differences from the 1.7.10 NEI Integration
 
 - The Ore Dictionary no longer exists, so names are item tags such as `c:ingots/iron`.
 - Fluid containers come from the loader's fluid API. Amounts are in mB.
 - The unlocalized name is the translation key, such as `block.minecraft.stone`.
 - A fluid with no block item, like water or lava, shows the fluid itself in the block slot.
 - Fabric has no fluid density, and NeoForge 26.4 has no fluid types, so some values show `-`.
-- The settings screen is built from vanilla widgets. It keeps the categories, names, hover text and buttons of GTNH's.
+- The settings screen is built from vanilla widgets. It keeps the categories, names, hover text and buttons of the original's.
 - With NEI Rewrite 1.5.0 or newer the dumps are under NEI's options, in Tools > Data Dumps, and also on the settings
   screen. With JEI alone they are on the settings screen.
 - The dimension dump shows the dimension type and chunk generator class, with `-` for the class in multiplayer.
